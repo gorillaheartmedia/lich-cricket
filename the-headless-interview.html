@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The Headless Interview — Lich Cricket</title>
+  <style>
+    @font-face { font-family: Typewriter; src: url('Bohemian Typewriter.ttf') format('truetype'); font-display: swap; }
+    :root { --ink:#171512; --paper:#f8f6ef; --muted:#766f66; }
+    * { box-sizing: border-box; }
+    html,body { margin:0; min-height:100%; background:var(--paper); color:var(--ink); }
+    body { font-family: Georgia, 'Times New Roman', serif; overflow-x:hidden; }
+    body::before { content:''; position:fixed; inset:0; pointer-events:none; opacity:.26; z-index:10; background-image:radial-gradient(#3a352e 0.45px,transparent .6px); background-size:5px 5px; mix-blend-mode:multiply; }
+    .story { min-height:100vh; display:grid; grid-template-columns:minmax(300px, .8fr) minmax(520px, 1.4fr); }
+    .copy { padding:clamp(1.5rem,4vw,4rem); display:flex; flex-direction:column; min-height:100vh; border-right:1px solid rgba(23,21,18,.18); }
+    .back { color:inherit; text-decoration:none; align-self:flex-start; font-family:Typewriter,monospace; font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; border-bottom:1px solid; padding-bottom:.2rem; }
+    .masthead { margin:auto 0; max-width:38rem; }
+    .kicker,.page-count { font-family:Typewriter,monospace; text-transform:uppercase; letter-spacing:.16em; font-size:.7rem; color:var(--muted); }
+    h1 { margin:.35rem 0 1.8rem; font-size:clamp(2.6rem,6vw,5.7rem); font-weight:400; line-height:.86; letter-spacing:-.045em; }
+    .page-title { font-family:Typewriter,monospace; font-size:clamp(1rem,2vw,1.35rem); margin:0 0 1.1rem; font-weight:400; }
+    .prose { min-height:17rem; font-size:clamp(1rem,1.5vw,1.22rem); line-height:1.62; }
+    .prose p { margin:0 0 .8rem; opacity:0; transform:translateY(7px); animation:rise .45s ease forwards; }
+    .prose p:nth-child(2){animation-delay:.07s}.prose p:nth-child(3){animation-delay:.14s}.prose p:nth-child(4){animation-delay:.21s}.prose p:nth-child(5){animation-delay:.28s}
+    @keyframes rise { to { opacity:1; transform:none; } }
+    .note { min-height:2rem; font-family:Typewriter,monospace; color:var(--muted); font-size:.73rem; letter-spacing:.04em; }
+    .controls { display:flex; align-items:center; gap:1rem; padding-top:1.2rem; }
+    button { color:var(--ink); border:1px solid var(--ink); background:transparent; font:inherit; width:3rem; height:3rem; border-radius:50%; cursor:pointer; transition:.2s ease; }
+    button:hover:not(:disabled),button:focus-visible { color:var(--paper); background:var(--ink); transform:scale(1.06); outline:none; }
+    button:disabled { opacity:.2; cursor:default; }
+    .progress { flex:1; height:1px; background:rgba(23,21,18,.2); position:relative; }
+    .progress span { position:absolute; inset:0 auto 0 0; width:20%; background:var(--ink); transition:width .5s ease; }
+    .art { min-height:100vh; position:sticky; top:0; display:grid; place-items:center; padding:clamp(1rem,3vw,3rem); overflow:hidden; }
+    .art::after { content:''; position:absolute; inset:0; box-shadow:inset 0 0 80px rgba(61,51,39,.09); pointer-events:none; }
+    .illustration { width:100%; max-height:92vh; object-fit:contain; filter:contrast(1.03) sepia(.06); opacity:0; transform:scale(1.018); transition:opacity .55s ease,transform .8s ease; user-select:none; }
+    .illustration.visible { opacity:1; transform:none; }
+    button.hotspot { position:absolute; border:0; width:38%; height:42%; left:20%; top:16%; border-radius:50%; background:transparent; cursor:pointer; transform:none; }
+    button.hotspot:hover,button.hotspot:focus-visible { color:inherit; background:radial-gradient(circle,rgba(255,255,255,.16),transparent 65%); transform:none; outline:1px dashed rgba(23,21,18,.35); }
+    .art.knock { animation:knock .42s ease; } @keyframes knock{20%,60%{transform:translateX(3px)}40%,80%{transform:translateX(-2px)}}
+    .art.fall .illustration { animation:fall .8s ease; transform-origin:50% 30%; } @keyframes fall{35%{transform:rotate(3deg)}70%{transform:rotate(-2deg) translateY(8px)}}
+    .art.tick .illustration { animation:tick .7s steps(4); } @keyframes tick{50%{filter:contrast(1.18) sepia(.15)}}
+    .art.glance .illustration { animation:glance .75s ease; } @keyframes glance{50%{transform:translateX(5px) scale(1.006)}}
+    .whisper { position:absolute; left:12%; top:11%; padding:.65rem .85rem; font-style:italic; background:rgba(248,246,239,.9); box-shadow:0 0 25px var(--paper); opacity:0; transform:translateY(5px); transition:.8s; }
+    .whisper.show { opacity:1; transform:none; }
+    @media(max-width:850px){.story{grid-template-columns:1fr}.copy{min-height:auto;border:0;padding-bottom:2rem}.masthead{margin:3rem 0 1rem}.prose{min-height:21rem}.art{position:relative;min-height:auto;padding-top:0}.illustration{max-height:none}.hotspot{top:5%}.whisper{top:4%}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <main class="story">
+    <section class="copy">
+      <a class="back" href="index.html">← Stories</a>
+      <div class="masthead">
+        <div class="kicker">A Lich Cricket story</div>
+        <h1>The Headless<br>Interview</h1>
+        <div class="page-count">Page <span id="current">1</span> / 5</div>
+        <h2 class="page-title" id="pageTitle"></h2>
+        <div class="prose" id="prose" aria-live="polite"></div>
+        <div class="note" id="note"></div>
+      </div>
+      <nav class="controls" aria-label="Story pages">
+        <button id="prev" aria-label="Previous page">←</button><div class="progress" aria-hidden="true"><span id="bar"></span></div><button id="next" aria-label="Next page">→</button>
+      </nav>
+    </section>
+    <section class="art" id="art">
+      <img class="illustration" id="image" alt="">
+      <button class="hotspot" id="hotspot" aria-label="Interact with illustration"></button>
+      <div class="whisper" id="whisper" aria-live="polite">“I want to go home.”</div>
+    </section>
+  </main>
+  <script>
+  (function(){
+    var pages=[
+      {title:'A Man Looking for Work',img:'assets/headless-interview/page-1.png',alt:"A headless man knocks on Mrs. Pickering's front door",note:'Click the door to knock.',text:["One morning, a man without a head knocked on Mrs. Pickering's front door.",'He wore a brown suit, a neatly pressed shirt, and a tie that disappeared into an empty collar.','He handed her a piece of paper.','<em>I have a job interview tomorrow. Unfortunately, I am in need of a head.</em>',"Mrs. Pickering thought this was a perfectly reasonable problem for a man without one. She invited him inside."]},
+      {title:'The Wrong Head',img:'assets/headless-interview/page-2.png',alt:'The man tries on a wobbling mannequin head',note:'Click the head. It is not secure.',text:["Mrs. Pickering fetched an old mannequin head from the attic.",'The man placed it upon his shoulders and examined himself in the mirror. He looked quite respectable.',"Unfortunately, the head couldn't speak. Mrs. Pickering suggested that he might have difficulty answering questions during his interview.",'The man nodded.','The mannequin head fell off.']},
+      {title:'A Few More Candidates',img:'assets/headless-interview/page-3.png',alt:'The headless man considers a pumpkin, clock, and deer head',note:'Click to try another unsuitable head.',text:['They spent the afternoon trying different heads.','A pumpkin made him look rather cheerful, but he smelled terribly of vegetables.','A grandfather clock was much too loud.','A stuffed deer head was impressive, although it made getting through doorways rather difficult.','By evening, the man was becoming discouraged. Mrs. Pickering assured him that they would find something suitable. After all, he only needed a head for one day.']},
+      {title:'An Excellent Reference',img:'assets/headless-interview/page-4.png',alt:"A job interview with Mrs. Pickering's head on the applicant",note:'Click her face. Her eyes are elsewhere.',text:['The following morning, the man arrived at his interview wearing a handsome gray suit. He had found a head at last. It belonged to a rather pleasant-looking elderly woman.','The interviewer examined his application. “Do you have any previous experience?”', '“Not that I’m aware of,” said the woman. “And how long have you known this gentleman?” “Oh, only since yesterday.”','“Would you recommend him for the position?”','“Absolutely not. He hasn’t returned me to my house.” The man nervously adjusted his tie.']},
+      {title:"You're Hired",img:'assets/headless-interview/page-5.png',alt:"The newly hired manager sits at his desk wearing Mrs. Pickering's head",note:'Click the head, if you are listening.',text:['The interviewer leaned back in his chair.','“Well, I’m afraid we don’t have a position available for a man with two different opinions.” The man lowered his shoulders.','“However,” the interviewer continued, “we do have an opening in management.”','The man was hired immediately.','Mrs. Pickering never did get her head back.']}
+    ];
+    var i=0,ctx,choice=0; var el={title:document.getElementById('pageTitle'),prose:document.getElementById('prose'),image:document.getElementById('image'),current:document.getElementById('current'),bar:document.getElementById('bar'),prev:document.getElementById('prev'),next:document.getElementById('next'),note:document.getElementById('note'),art:document.getElementById('art'),hot:document.getElementById('hotspot'),whisper:document.getElementById('whisper')};
+    function sound(kind){ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();var now=ctx.currentTime;if(kind==='knock'){[0,.15,.3].forEach(function(t){var o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=75;g.gain.setValueAtTime(.16,now+t);g.gain.exponentialRampToValueAtTime(.001,now+t+.09);o.connect(g).connect(ctx.destination);o.start(now+t);o.stop(now+t+.1)})}else{var o=ctx.createOscillator(),g=ctx.createGain();o.type=kind==='clock'?'square':'sine';o.frequency.value=kind==='pumpkin'?180:kind==='clock'?900:110;g.gain.setValueAtTime(.08,now);g.gain.exponentialRampToValueAtTime(.001,now+.45);o.connect(g).connect(ctx.destination);o.start();o.stop(now+.46)}}
+    function show(n){i=Math.max(0,Math.min(4,n));var p=pages[i];el.image.classList.remove('visible');el.whisper.classList.remove('show');setTimeout(function(){el.title.textContent=p.title;el.prose.innerHTML=p.text.map(function(x){return '<p>'+x+'</p>'}).join('');el.image.src=p.img;el.image.alt=p.alt;el.note.textContent=p.note;el.current.textContent=i+1;el.bar.style.width=((i+1)*20)+'%';el.prev.disabled=i===0;el.next.disabled=i===4;el.art.className='art';el.image.onload=function(){el.image.classList.add('visible')};if(el.image.complete)el.image.classList.add('visible')},120)}
+    function interact(){el.art.className='art';void el.art.offsetWidth;if(i===0){el.art.classList.add('knock');sound('knock')}if(i===1){el.art.classList.add('fall');sound('deer')}if(i===2){var kinds=['pumpkin','clock','deer'];sound(kinds[choice%3]);el.note.textContent=['The pumpkin sounds oddly hollow.','The clock objects loudly.','The deer says very little.'][choice%3];choice++;el.art.classList.add('tick')}if(i===3){el.art.classList.add('glance');sound('clock')}if(i===4){el.whisper.classList.add('show');sound('pumpkin')}}
+    el.prev.onclick=function(){show(i-1)};el.next.onclick=function(){show(i+1)};el.hot.onclick=interact;document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)});show(0);
+  })();
+  </script>
+</body>
+</html>

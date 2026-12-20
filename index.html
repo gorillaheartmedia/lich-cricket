@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Lich</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    @font-face {
+      font-family: 'Ghastly Panic';
+      src: url('Ghastly Panic.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+    html, body { height: 100%; margin: 0; background: #ffffff; }
+    .container { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; }
+    .title { font-family: 'Ghastly Panic', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; font-size: clamp(3rem, 8vw, 8rem); color: #000; margin: 0; text-align: center; }
+    img { max-width: 12%; height: auto; display: block; }
+
+    /* Lich mask reveal */
+    #lich {
+      /* background-based lich image (preferred) */
+      position: relative;
+      overflow: hidden;
+      z-index: 2;
+      width: clamp(240px, 20vw, 560px);
+      aspect-ratio: 1/1;
+      display: block;
+      background: url('lich.png') center/contain no-repeat;
+      background-size: contain;
+    }
+    /* simple reveal overlay that animates once */
+    #lich::before{
+      content: '';
+      position: absolute; inset: 0; background: radial-gradient(circle at 20% 20%, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 40%, rgba(255,255,255,1) 60%);
+      transform: scaleX(1.2) scaleY(1.2);
+      animation: lich-reveal 1600ms ease forwards;
+      mix-blend-mode: normal;
+    }
+    @keyframes lich-reveal{ from { opacity: 1; transform: scale(1.25); } to { opacity: 0; transform: scale(1); } }
+    .lich-wrap { position: relative; display: inline-block; }
+    /* make lich a visible, reasonable size across viewports (background image used) */
+    #lich-img { display: none; }
+    /* ink overlay sits to the right and animates in; scale to ~200% */
+    #ink { position: absolute; right: -25%; top: 6%; width: 60%; height: auto; opacity: 0; transform-origin: left center; transform: translateX(18px) scale(1); z-index: 3; pointer-events: none; animation: ink-in 1000ms ease forwards; animation-delay: 1.6s; max-width: none; }
+    @keyframes ink-in { from { opacity: 0; transform: translateX(18px) scale(1); } to { opacity: 1; transform: translateX(0) scale(2); } }
+
+    /* left ink: smaller, mirrored horizontally, placed near lower-left */
+      /* left ink removed */
+    .subtitle { font-family: 'Amatic SC', 'Bohemian Typewriter', 'Times New Roman', Times, Georgia, serif; font-size: clamp(1.75rem, 4.5vw, 3rem); font-weight: 400; color: #333; margin: 0.5rem 0 0 0; text-align: center; text-transform: lowercase; }
+    .enter-btn { font-family: inherit; padding: 0.75rem 1.5rem; font-size: 1.125rem; border: 2px solid #000; background: #fff; cursor: pointer; border-radius: 6px; transition: transform 120ms ease, box-shadow 120ms ease; }
+    .enter-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0,0,0,0.08); }
+    .enter-btn:active { transform: translateY(0); }
+    .stories { list-style: none; padding: 0; margin: 1rem 0 0 0; }
+    .stories li { margin: 0.5rem 0; }
+    .story-link { display: inline-block; padding: 0.6rem 1rem; border: 2px solid #000; border-radius: 6px; text-decoration: none; color: #000; background: #fff; font-size: 1.125rem; }
+    .story-link:hover { box-shadow: 0 8px 20px rgba(0,0,0,0.08); transform: translateY(-3px); }
+    @media (max-width: 880px) {
+      #landing img { max-width: 40%; }
+      .subtitle { font-size: clamp(1.25rem, 5vw, 2rem); }
+      #lich { width: 40%; }
+    }
+
+    @-webkit-keyframes mask-playzero {
+      from { -webkit-mask-position: 0 0; mask-position: 0 0; }
+      to   { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+    }
+
+    @keyframes mask-playzero {
+      from { -webkit-mask-position: 0 0; mask-position: 0 0; }
+      to   { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+    }
+  </style>
+</head>
+<body>
+  <video id="introVideo" playsinline autoplay muted>
+    <source src="lich.webm" type="video/webm">
+    Your browser does not support the video tag.
+  </video>
+
+  <div id="page-content">
+    <div id="landing" class="container">
+    <h1 class="title">Lich Cricket</h1>
+    <div class="lich-wrap">
+      <div id="lich" role="img" aria-label="Lich"></div>
+      <img id="ink" src="ink.png" alt="" aria-hidden="true">
+    </div>
+    <p class="subtitle">Stories for the depraved and unfortunate.</p>
+    <div id="enterArrow" class="enter-arrow" tabindex="0" role="button" aria-label="Open stories menu">
+      <img class="arrow-default" src="arrow2.png" alt="">
+      <img class="arrow-hover" src="arrow2-hover.png" alt="">
+    </div>
+    </div>
+
+    <main id="main" style="display:none; padding:2rem; text-align:center;">
+    <h2>Stories</h2>
+    <ul class="stories">
+      <li><a class="story-link" href="the-night-janitor.html">The Night Janitor</a></li>
+      <li><a class="story-link" href="crickets.html">crickets</a></li>
+      <li><a class="story-link" href="the-right-face.html">The Right Face</a></li>
+      <li><a class="story-link" href="the-coatrack.html">The Coat Rack</a></li>
+      <li><a class="story-link" href="the-headless-interview.html">The Headless Interview</a></li>
+    </ul>
+  </main>
+
+  <style>
+    .enter-arrow { position: fixed; right: 0; top: 50%; transform: translateY(-50%); width: 62px; height: 62px; display:block; background: transparent; border: none; border-radius: 0; padding: 0; cursor: pointer; z-index: 1200; }
+    .enter-arrow img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; max-width: none; }
+    .enter-arrow .arrow-default { opacity: 1; transition: opacity 360ms ease; }
+    .enter-arrow .arrow-hover { opacity: 0; transition: opacity 600ms ease; }
+    .enter-arrow:hover .arrow-hover, .enter-arrow:focus .arrow-hover { opacity: 1; }
+    .enter-arrow:hover .arrow-default, .enter-arrow:focus .arrow-default { opacity: 0; }
+    .enter-arrow:active { transform: translateY(-50%) scale(0.98); }
+    .enter-arrow:focus { outline: none; }
+    /* Fallback: show a simple arrow character if images fail to load */
+    .enter-arrow::after { content: ''; display: none; position: absolute; inset: 0; align-items: center; justify-content: center; }
+    .enter-arrow.no-img::after { content: '›'; display: flex; font-size: 1.25rem; color: #000; }
+    @media (max-width: 600px) { .enter-arrow { width:50px; height:50px; } }
+  </style>
+
+  <style>
+    /* Intro video overlay styling */
+    #introVideo { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 9999; background: #000; display: block; transition: opacity 1s ease; }
+    #introVideo.fade-out { opacity: 0; pointer-events: none; }
+    #page-content { transition: opacity 1s ease; opacity: 0; }
+  </style>
+
+  <script>
+    (function(){
+      var btn = document.getElementById('enterArrow');
+      var landing = document.getElementById('landing');
+      var main = document.getElementById('main');
+      function openMenu(){
+        landing.style.transition = 'opacity 300ms ease';
+        landing.style.opacity = '0';
+        setTimeout(function(){ landing.style.display = 'none'; main.style.display = 'block'; }, 300);
+      }
+      btn.addEventListener('click', openMenu);
+      // allow Enter/Space when button focused
+      btn.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openMenu(); } });
+
+      // detect if arrow images loaded; if not, show fallback character
+      var defaultImg = document.querySelector('.enter-arrow .arrow-default');
+      function checkImg(){
+        if(!defaultImg) { btn.classList.add('no-img'); return; }
+        if(defaultImg.complete && defaultImg.naturalWidth > 0){
+          btn.classList.remove('no-img');
+        } else {
+          btn.classList.add('no-img');
+        }
+      }
+      // run check now and also on error/load
+      checkImg();
+      if(defaultImg){ defaultImg.addEventListener('error', checkImg); defaultImg.addEventListener('load', checkImg); }
+    })();
+      // Handle intro video crossfade
+      (function(){
+        var vid = document.getElementById('introVideo');
+        var page = document.getElementById('page-content');
+        if(!vid || !page) return;
+        // If video can't play or not found, show page immediately
+        var showPage = function(){ page.style.opacity = 1; if(vid && vid.parentNode) vid.parentNode.removeChild(vid); };
+        vid.addEventListener('error', showPage);
+        // when metadata loaded, ensure muted for autoplay
+        vid.addEventListener('loadedmetadata', function(){ try{ vid.muted = true; vid.play(); }catch(e){} });
+        // start fading 1s before video end; fallback to ended event
+        var fading = false;
+        function doFade(){ if(fading) return; fading = true; vid.classList.add('fade-out'); page.style.opacity = 1; vid.addEventListener('transitionend', function(){ if(vid && vid.parentNode) vid.parentNode.removeChild(vid); }); }
+        vid.addEventListener('timeupdate', function(){
+          if(vid.duration && (vid.duration - vid.currentTime) <= 1.0){ doFade(); }
+        });
+        vid.addEventListener('ended', doFade);
+        // allow click to skip
+        vid.addEventListener('click', function(){ vid.pause(); vid.dispatchEvent(new Event('ended')); });
+        // safety: if video doesn't end after long time, reveal page
+        setTimeout(function(){ if(page.style.opacity !== '1'){ vid.dispatchEvent(new Event('ended')); } }, 20000);
+      })();
+        // Ensure subtitle text is lowercase in the DOM (visual + accessible fallback)
+        (function(){
+          var subs = document.querySelectorAll('.subtitle');
+          subs.forEach(function(el){ if(el && el.textContent) el.textContent = el.textContent.toLowerCase(); });
+        })();
+  </script>
+</body>
+</html>

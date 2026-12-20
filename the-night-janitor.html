@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The Night Janitor</title>
+  <style>
+    html, body { height: 100%; margin: 0; background: #ffffff; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial; }
+    .page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem; box-sizing: border-box; }
+    .card { width: 100%; max-width: 1100px; display: flex; gap: 2rem; align-items: flex-start; }
+    .left { flex: 1 1 60%; }
+    .right { flex: 0 0 40%; display:flex; align-items:center; justify-content:center; }
+    .back { display: inline-block; margin-bottom: 1rem; text-decoration: none; color: #000; border: 1px solid #000; padding: 0.5rem 0.75rem; border-radius: 6px; }
+    h1 { margin: 0 0 1rem 0; font-size: 2rem; }
+    .story-box { border: 1px solid #ddd; padding: 1.25rem; border-radius: 8px; background: #fff; box-shadow: 0 8px 30px rgba(0,0,0,0.04); min-height: 240px; }
+    .segment { opacity: 0; transition: opacity 600ms ease; font-size: 1.125rem; line-height: 1.6; color: #111; }
+    .segment.visible { opacity: 1; }
+    .controls { margin-top: 1rem; display:flex; gap:0.5rem; }
+    .btn { padding: 0.5rem 0.9rem; border: 2px solid #000; background: #fff; border-radius: 6px; cursor: pointer; font-size: 1rem; }
+    .reel-wrap { width:100%; display:flex; align-items:center; justify-content:center; }
+    .reel { max-width: 100%; height: auto; opacity: 0; animation: reelFade 8s ease-in forwards; }
+    @keyframes reelFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Responsive: stack on narrow screens */
+    @media (max-width: 880px) {
+      .card { flex-direction: column-reverse; }
+      .right { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="card">
+      <div class="left">
+        <a class="back" href="index.html">← Back</a>
+        <h1>The Night Janitor</h1>
+        <div class="story-box">
+          <div id="segment" class="segment"></div>
+          <div class="controls">
+            <button id="prev" class="btn">◀︎ Prev</button>
+            <button id="next" class="btn">Next ▶︎</button>
+          </div>
+        </div>
+      </div>
+      <div class="right">
+        <div class="reel-wrap">
+          <img id="reelImage" class="reel" src="reel.png" alt="Reel tape">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      var segments = [
+        "There's a night janitor in a radio station performing his nightly duties. While in an old, cluttered utility room he finds a reel-to-reel tape labeled with tomorrow's date.",
+        "Curious to see what's on the reel, he threads it and hits play. Suddenly, a squealing hiss belches from the device, then it goes quiet.",
+        "Surprised, the janitor begins to hear a familiar voice coming through the speaker. It's his own voice.",
+        "\"Hello there, Maurice. I knew you would play this tape. After all, it's already happened.\"",
+        "The voice goes on calmly describing how he dies in six minutes. The tape includes tiny details that keep coming true: a dripping light, a call with no voice, his coffee going cold.",
+        "He panics, unplugs things, smacks the machine, but the voice keeps going. Even when the reels stop spinning, the story doesn't.",
+        "It counts down in whispers. When he finally bolts, the exit sign buzzes out, and the tape, using his own breath, says 'run, run.'"
+      ];
+
+      var idx = 0;
+      var segEl = document.getElementById('segment');
+      var nextBtn = document.getElementById('next');
+      var prevBtn = document.getElementById('prev');
+
+      function show(i){
+        if(i < 0) i = 0;
+        if(i >= segments.length) i = segments.length - 1;
+        idx = i;
+        segEl.classList.remove('visible');
+        // small delay to trigger transition
+        setTimeout(function(){
+          segEl.textContent = segments[idx];
+          segEl.classList.add('visible');
+        }, 60);
+        updateButtons();
+      }
+
+      function updateButtons(){
+        prevBtn.disabled = idx === 0;
+        nextBtn.disabled = idx === segments.length - 1;
+      }
+
+      nextBtn.addEventListener('click', function(){ show(idx + 1); });
+      prevBtn.addEventListener('click', function(){ show(idx - 1); });
+
+      // Keyboard controls: right/space to advance, left to go back
+      document.addEventListener('keydown', function(e){
+        if(e.key === 'ArrowRight' || e.key === ' '){ e.preventDefault(); show(idx + 1); }
+        if(e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); }
+      });
+
+      // Initial display
+      show(0);
+    })();
+  </script>
+</body>
+</html>
