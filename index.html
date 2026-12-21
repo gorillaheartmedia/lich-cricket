@@ -18,30 +18,57 @@
     .title { font-family: 'Ghastly Panic', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; font-size: clamp(3rem, 8vw, 8rem); color: #000; margin: 0; text-align: center; }
     img { max-width: 12%; height: auto; display: block; }
 
-    /* Lich mask reveal */
+    /* Layered Lich creature */
     #lich {
-      /* background-based lich image (preferred) */
       position: relative;
-      overflow: hidden;
       z-index: 2;
       width: clamp(240px, 20vw, 560px);
-      aspect-ratio: 1/1;
+      aspect-ratio: 1237/821;
       display: block;
-      background: url('lich.png') center/contain no-repeat;
-      background-size: contain;
+      animation: creature-reveal 1500ms ease both;
     }
-    /* simple reveal overlay that animates once */
-    #lich::before{
-      content: '';
-      position: absolute; inset: 0; background: radial-gradient(circle at 20% 20%, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 40%, rgba(255,255,255,1) 60%);
-      transform: scaleX(1.2) scaleY(1.2);
-      animation: lich-reveal 1600ms ease forwards;
-      mix-blend-mode: normal;
+    .lich-part { position: absolute; display: block; max-width: none; height: auto; pointer-events: none; user-select: none; }
+    .lich-body { z-index: 2; inset: 0; width: 100%; }
+    .lich-head {
+      z-index: 4;
+      width: 13.5%;
+      left: 37.02%;
+      top: 30.33%;
+      transform-origin: 50% 88%;
+      animation: head-breathe 7.2s ease-in-out infinite;
     }
-    @keyframes lich-reveal{ from { opacity: 1; transform: scale(1.25); } to { opacity: 0; transform: scale(1); } }
+    .lich-ant { z-index: 1; }
+    .lich-ant-1 {
+      width: 30.1%;
+      left: 17.09%;
+      top: 8.15%;
+      transform-origin: 96% 96%;
+      animation: ant-left 6.8s ease-in-out infinite;
+    }
+    .lich-ant-2 {
+      width: 11.6%;
+      left: 41.65%;
+      top: 12.65%;
+      transform-origin: 7% 96%;
+      animation: ant-right 7.6s ease-in-out -1.4s infinite;
+    }
+    @keyframes creature-reveal { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+    @keyframes head-breathe {
+      0%,100% { transform: rotate(-1.2deg) translateY(0); }
+      48% { transform: rotate(1.5deg) translateY(-1.5%); }
+      72% { transform: rotate(.3deg) translateY(-.5%); }
+    }
+    @keyframes ant-left {
+      0%,100% { transform: rotate(-3deg) scaleY(.98); }
+      45% { transform: rotate(4deg) scaleY(1.025); }
+      70% { transform: rotate(1deg) scaleY(1.01); }
+    }
+    @keyframes ant-right {
+      0%,100% { transform: rotate(3deg) scaleY(.985); }
+      42% { transform: rotate(-5deg) scaleY(1.03); }
+      68% { transform: rotate(-1deg) scaleY(1.01); }
+    }
     .lich-wrap { position: relative; display: inline-block; }
-    /* make lich a visible, reasonable size across viewports (background image used) */
-    #lich-img { display: none; }
     /* ink overlay sits to the right and animates in; scale to ~200% */
     #ink { position: absolute; right: -25%; top: 6%; width: 60%; height: auto; opacity: 0; transform-origin: left center; transform: translateX(18px) scale(1); z-index: 3; pointer-events: none; animation: ink-in 1000ms ease forwards; animation-delay: 1.6s; max-width: none; }
     @keyframes ink-in { from { opacity: 0; transform: translateX(18px) scale(1); } to { opacity: 1; transform: translateX(0) scale(2); } }
@@ -59,8 +86,40 @@
     @media (max-width: 880px) {
       #landing img { max-width: 40%; }
       .subtitle { font-size: clamp(1.25rem, 5vw, 2rem); }
-      #lich { width: 40%; }
+      #lich { width: min(68vw, 420px); }
+      #lich .lich-part { max-width: none; }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      #lich, .lich-part { animation: none !important; }
+    }
+
+    /* Add ?layout=1 to the URL to position the creature layers. */
+    .layout-editor { display: none; }
+    .layout-mode .layout-editor {
+      position: fixed; left: 16px; bottom: 16px; z-index: 10000;
+      display: grid; grid-template-columns: auto 82px 82px; gap: 8px;
+      width: min(420px, calc(100vw - 32px)); padding: 14px;
+      color: #fff; background: rgba(10,10,10,.92); border: 1px solid #777;
+      font: 14px/1.3 system-ui, sans-serif; box-shadow: 0 8px 30px rgba(0,0,0,.25);
+    }
+    .layout-editor label { display: grid; gap: 3px; }
+    .layout-editor label:first-child { grid-column: 1 / -1; }
+    .layout-editor select, .layout-editor input, .layout-editor button {
+      min-height: 34px; border: 1px solid #aaa; border-radius: 3px; padding: 5px 7px;
+      color: #111; background: #fff; font: inherit;
+    }
+    .layout-editor button { grid-column: 1 / -1; cursor: pointer; }
+    .layout-editor-output { grid-column: 1 / -1; margin: 0; color: #ddd; white-space: pre-wrap; font: 12px/1.35 monospace; }
+    .layout-mode #introVideo { display: none; }
+    .layout-mode #page-content { opacity: 1 !important; }
+    .layout-mode #lich, .layout-mode .lich-part { animation: none !important; }
+    .layout-mode .lich-part { opacity: .42; }
+    .layout-mode .lich-part.layout-selected {
+      z-index: 20; opacity: 1; pointer-events: auto; cursor: move;
+      outline: 1px dashed #d22; outline-offset: 2px;
+    }
+    .layout-mode .lich-body { inset: auto; }
 
     @-webkit-keyframes mask-playzero {
       from { -webkit-mask-position: 0 0; mask-position: 0 0; }
@@ -74,7 +133,7 @@
   </style>
 </head>
 <body>
-  <video id="introVideo" playsinline autoplay muted>
+  <video id="introVideo" playsinline autoplay muted disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" x-webkit-airplay="deny">
     <source src="lich.webm" type="video/webm">
     Your browser does not support the video tag.
   </video>
@@ -83,9 +142,26 @@
     <div id="landing" class="container">
     <h1 class="title">Lich Cricket</h1>
     <div class="lich-wrap">
-      <div id="lich" role="img" aria-label="Lich"></div>
+      <div id="lich" role="img" aria-label="A crouching insect creature moving its antennae">
+        <img class="lich-part lich-ant lich-ant-1" data-layout-part="ant1" src="lich-ant-1.png" alt="" aria-hidden="true">
+        <img class="lich-part lich-ant lich-ant-2" data-layout-part="ant2" src="lich-ant-2.png" alt="" aria-hidden="true">
+        <img class="lich-part lich-body" data-layout-part="body" src="lich-body.png" alt="" aria-hidden="true">
+        <img class="lich-part lich-head" data-layout-part="head" src="lich-head.png" alt="" aria-hidden="true">
+      </div>
       <img id="ink" src="ink.png" alt="" aria-hidden="true">
     </div>
+    <aside class="layout-editor" aria-label="Creature layout editor">
+      <label>Part
+        <select id="layoutPart">
+          <option value="head">Head</option><option value="ant1">Antenna 1</option>
+          <option value="ant2">Antenna 2</option><option value="body">Body</option>
+        </select>
+      </label>
+      <label>X (%)<input id="layoutX" type="number" step="0.1"></label>
+      <label>Y (%)<input id="layoutY" type="number" step="0.1"></label>
+      <button id="copyLayout" type="button">Copy coordinates</button>
+      <pre id="layoutOutput" class="layout-editor-output"></pre>
+    </aside>
     <p class="subtitle">Stories for the depraved and unfortunate.</p>
     <div id="enterArrow" class="enter-arrow" tabindex="0" role="button" aria-label="Open stories menu">
       <img class="arrow-default" src="arrow2.png" alt="">
@@ -121,7 +197,12 @@
 
   <style>
     /* Intro video overlay styling */
-    #introVideo { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 9999; background: #000; display: block; transition: opacity 1s ease; }
+    #introVideo { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 9999; background: #000; display: block; transition: opacity 1s ease; outline: none; }
+    #introVideo::-webkit-media-controls,
+    #introVideo::-webkit-media-controls-enclosure,
+    #introVideo::-webkit-media-controls-panel,
+    #introVideo::-webkit-media-controls-overlay-play-button,
+    #introVideo::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
     #introVideo.fade-out { opacity: 0; pointer-events: none; }
     #page-content { transition: opacity 1s ease; opacity: 0; }
   </style>
@@ -159,6 +240,8 @@
         var vid = document.getElementById('introVideo');
         var page = document.getElementById('page-content');
         if(!vid || !page) return;
+        vid.controls = false;
+        vid.disablePictureInPicture = true;
         // If video can't play or not found, show page immediately
         var showPage = function(){ page.style.opacity = 1; if(vid && vid.parentNode) vid.parentNode.removeChild(vid); };
         vid.addEventListener('error', showPage);
@@ -181,6 +264,77 @@
           var subs = document.querySelectorAll('.subtitle');
           subs.forEach(function(el){ if(el && el.textContent) el.textContent = el.textContent.toLowerCase(); });
         })();
+
+      // Creature position editor: open index.html?layout=1, drag a selected part, then copy.
+      (function(){
+        if(new URLSearchParams(location.search).get('layout') !== '1') return;
+        document.body.classList.add('layout-mode');
+        var video = document.getElementById('introVideo');
+        if(video) video.remove();
+
+        var creature = document.getElementById('lich');
+        var picker = document.getElementById('layoutPart');
+        var xInput = document.getElementById('layoutX');
+        var yInput = document.getElementById('layoutY');
+        var output = document.getElementById('layoutOutput');
+        var copyButton = document.getElementById('copyLayout');
+        var positions = {
+          head: { x: 37.02, y: 30.33 },
+          ant1: { x: 17.09, y: 8.15 },
+          ant2: { x: 41.65, y: 12.65 },
+          body: { x: 0, y: 0 }
+        };
+        var selected;
+
+        function part(name){ return creature.querySelector('[data-layout-part="' + name + '"]'); }
+        function format(){
+          return Object.keys(positions).map(function(name){
+            return name + ': { x: ' + positions[name].x.toFixed(2) + ', y: ' + positions[name].y.toFixed(2) + ' }';
+          }).join('\n');
+        }
+        function place(name){
+          var el = part(name), pos = positions[name];
+          el.style.left = pos.x + '%'; el.style.top = pos.y + '%';
+        }
+        function refresh(){
+          selected = picker.value;
+          creature.querySelectorAll('.lich-part').forEach(function(el){ el.classList.toggle('layout-selected', el.dataset.layoutPart === selected); });
+          xInput.value = positions[selected].x.toFixed(2);
+          yInput.value = positions[selected].y.toFixed(2);
+          output.textContent = format();
+        }
+        function setSelected(x,y){
+          positions[selected].x = Math.round(x * 100) / 100;
+          positions[selected].y = Math.round(y * 100) / 100;
+          place(selected); refresh();
+        }
+        Object.keys(positions).forEach(place);
+        picker.addEventListener('change', refresh);
+        xInput.addEventListener('input', function(){ setSelected(Number(xInput.value), positions[selected].y); });
+        yInput.addEventListener('input', function(){ setSelected(positions[selected].x, Number(yInput.value)); });
+
+        var drag;
+        creature.addEventListener('pointerdown', function(e){
+          if(!e.target.classList.contains('layout-selected')) return;
+          var rect = creature.getBoundingClientRect();
+          drag = { px:e.clientX, py:e.clientY, x:positions[selected].x, y:positions[selected].y, w:rect.width, h:rect.height };
+          e.target.setPointerCapture(e.pointerId); e.preventDefault();
+        });
+        creature.addEventListener('pointermove', function(e){
+          if(!drag) return;
+          setSelected(drag.x + (e.clientX-drag.px)/drag.w*100, drag.y + (e.clientY-drag.py)/drag.h*100);
+        });
+        creature.addEventListener('pointerup', function(){ drag = null; });
+        document.addEventListener('keydown', function(e){
+          if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key) || /INPUT|SELECT/.test(document.activeElement.tagName)) return;
+          var step=e.shiftKey?1:.1, p=positions[selected];
+          setSelected(p.x+(e.key==='ArrowRight'?step:e.key==='ArrowLeft'?-step:0),p.y+(e.key==='ArrowDown'?step:e.key==='ArrowUp'?-step:0)); e.preventDefault();
+        });
+        copyButton.addEventListener('click', function(){
+          navigator.clipboard.writeText(format()).then(function(){ copyButton.textContent='Copied — paste this in chat'; setTimeout(function(){ copyButton.textContent='Copy coordinates'; },1800); });
+        });
+        refresh();
+      })();
   </script>
 </body>
 </html>

@@ -1,102 +1,50 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>The Night Janitor</title>
-  <style>
-    html, body { height: 100%; margin: 0; background: #ffffff; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial; }
-    .page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem; box-sizing: border-box; }
-    .card { width: 100%; max-width: 1100px; display: flex; gap: 2rem; align-items: flex-start; }
-    .left { flex: 1 1 60%; }
-    .right { flex: 0 0 40%; display:flex; align-items:center; justify-content:center; }
-    .back { display: inline-block; margin-bottom: 1rem; text-decoration: none; color: #000; border: 1px solid #000; padding: 0.5rem 0.75rem; border-radius: 6px; }
-    h1 { margin: 0 0 1rem 0; font-size: 2rem; }
-    .story-box { border: 1px solid #ddd; padding: 1.25rem; border-radius: 8px; background: #fff; box-shadow: 0 8px 30px rgba(0,0,0,0.04); min-height: 240px; }
-    .segment { opacity: 0; transition: opacity 600ms ease; font-size: 1.125rem; line-height: 1.6; color: #111; }
-    .segment.visible { opacity: 1; }
-    .controls { margin-top: 1rem; display:flex; gap:0.5rem; }
-    .btn { padding: 0.5rem 0.9rem; border: 2px solid #000; background: #fff; border-radius: 6px; cursor: pointer; font-size: 1rem; }
-    .reel-wrap { width:100%; display:flex; align-items:center; justify-content:center; }
-    .reel { max-width: 100%; height: auto; opacity: 0; animation: reelFade 8s ease-in forwards; }
-    @keyframes reelFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-
-    /* Responsive: stack on narrow screens */
-    @media (max-width: 880px) {
-      .card { flex-direction: column-reverse; }
-      .right { width: 100%; }
-    }
-  </style>
-</head>
-<body>
-  <div class="page">
-    <div class="card">
-      <div class="left">
-        <a class="back" href="index.html">← Back</a>
-        <h1>The Night Janitor</h1>
-        <div class="story-box">
-          <div id="segment" class="segment"></div>
-          <div class="controls">
-            <button id="prev" class="btn">◀︎ Prev</button>
-            <button id="next" class="btn">Next ▶︎</button>
-          </div>
-        </div>
-      </div>
-      <div class="right">
-        <div class="reel-wrap">
-          <img id="reelImage" class="reel" src="reel.png" alt="Reel tape">
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    (function(){
-      var segments = [
-        "There's a night janitor in a radio station performing his nightly duties. While in an old, cluttered utility room he finds a reel-to-reel tape labeled with tomorrow's date.",
-        "Curious to see what's on the reel, he threads it and hits play. Suddenly, a squealing hiss belches from the device, then it goes quiet.",
-        "Surprised, the janitor begins to hear a familiar voice coming through the speaker. It's his own voice.",
-        "\"Hello there, Maurice. I knew you would play this tape. After all, it's already happened.\"",
-        "The voice goes on calmly describing how he dies in six minutes. The tape includes tiny details that keep coming true: a dripping light, a call with no voice, his coffee going cold.",
-        "He panics, unplugs things, smacks the machine, but the voice keeps going. Even when the reels stop spinning, the story doesn't.",
-        "It counts down in whispers. When he finally bolts, the exit sign buzzes out, and the tape, using his own breath, says 'run, run.'"
-      ];
-
-      var idx = 0;
-      var segEl = document.getElementById('segment');
-      var nextBtn = document.getElementById('next');
-      var prevBtn = document.getElementById('prev');
-
-      function show(i){
-        if(i < 0) i = 0;
-        if(i >= segments.length) i = segments.length - 1;
-        idx = i;
-        segEl.classList.remove('visible');
-        // small delay to trigger transition
-        setTimeout(function(){
-          segEl.textContent = segments[idx];
-          segEl.classList.add('visible');
-        }, 60);
-        updateButtons();
-      }
-
-      function updateButtons(){
-        prevBtn.disabled = idx === 0;
-        nextBtn.disabled = idx === segments.length - 1;
-      }
-
-      nextBtn.addEventListener('click', function(){ show(idx + 1); });
-      prevBtn.addEventListener('click', function(){ show(idx - 1); });
-
-      // Keyboard controls: right/space to advance, left to go back
-      document.addEventListener('keydown', function(e){
-        if(e.key === 'ArrowRight' || e.key === ' '){ e.preventDefault(); show(idx + 1); }
-        if(e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); }
-      });
-
-      // Initial display
-      show(0);
-    })();
-  </script>
-</body>
-</html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Night Janitor — Lich Cricket</title>
+<style>
+@font-face{font-family:Typewriter;src:url('Bohemian Typewriter.ttf')} :root{--ink:#171512;--paper:#fff;--muted:#746e66}*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink)}body{font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}button,a{font:inherit}
+.storybook{width:100%;max-width:100vw;min-height:100vh;display:grid;grid-template-columns:minmax(300px,.78fr) minmax(520px,1.42fr)}.copy{min-width:0;min-height:100vh;padding:clamp(1.25rem,3.6vw,3.75rem);display:flex;flex-direction:column;border-right:1px solid #17151222}
+.topbar{display:flex;justify-content:space-between;align-items:center}.back{color:inherit;text-decoration:none;border-bottom:1px solid;font:700 .72rem Typewriter,monospace;letter-spacing:.1em;text-transform:uppercase}.sound{border:1px solid;background:transparent;padding:.5rem .7rem;cursor:pointer;font:700 .68rem Typewriter,monospace;text-transform:uppercase}.sound[aria-pressed=false]{opacity:.45}
+.masthead{margin:auto 0;max-width:38rem}.kicker,.page-count{font:.7rem/1.4 Typewriter,monospace;text-transform:uppercase;letter-spacing:.15em;color:var(--muted)}h1{margin:.35rem 0 1.5rem;font-size:clamp(2.6rem,5.6vw,5.5rem);font-weight:400;line-height:.86;letter-spacing:-.045em}.page-title{margin:0 0 1rem;font:400 clamp(1rem,1.8vw,1.35rem) Typewriter,monospace}
+.prose{min-height:14rem;font-size:clamp(1rem,1.35vw,1.18rem);line-height:1.62}.prose p{margin:0 0 .9rem;opacity:0;transform:translateY(6px);animation:rise .42s ease forwards}.prose p:nth-child(2){animation-delay:.08s}.prose .delayed{visibility:hidden;opacity:0;animation:none}.prose .delayed.revealed{visibility:visible;animation:rise .75s ease forwards}@keyframes rise{to{opacity:1;transform:none}}
+.hint{min-height:2rem;color:var(--muted);font:.72rem/1.45 Typewriter,monospace}.controls{display:flex;align-items:center;gap:1rem;padding-top:1rem}.nav-btn{width:3rem;height:3rem;border:1px solid;border-radius:50%;background:transparent;cursor:pointer}.nav-btn:hover:not(:disabled),.nav-btn:focus-visible{color:#fff;background:var(--ink);outline:0}.nav-btn:disabled{opacity:.2}.progress{position:relative;flex:1;height:1px;background:#1715122b}.progress span{position:absolute;inset:0 auto 0 0;background:var(--ink);height:1px;transition:width .45s}
+.art{position:sticky;top:0;min-width:0;min-height:100vh;display:grid;place-items:center;padding:clamp(1rem,3vw,3rem);overflow:hidden}.stage{position:relative;width:100%;min-width:0;aspect-ratio:3/2;overflow:hidden;background:#fff}.scene{display:block;width:100%;min-width:0;height:100%;object-fit:contain;filter:grayscale(1) contrast(1.03);opacity:0;transform:scale(1.012);transition:opacity .55s,transform .8s}.scene.visible{opacity:1;transform:none}.hotspot{position:absolute;z-index:12;border:0;background:transparent;color:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}.hotspot:focus-visible{outline:2px dashed #222}.fx{position:absolute;z-index:8;pointer-events:none}
+.found-reel{left:51%;top:62%;width:14%;aspect-ratio:1;border:3px solid #2b2926;border-radius:50%;opacity:0;transform:translateY(22%) rotate(-12deg);transition:.8s;background:radial-gradient(circle,transparent 0 15%,#272522 16% 21%,transparent 22% 42%,#2d2a27 43% 48%,transparent 49%)}.stage.discovered .found-reel{opacity:.88;transform:translateY(-18%) rotate(8deg)}
+.reel{top:8%;width:30%;aspect-ratio:1;border:3px solid #302d29;border-radius:50%;opacity:0;background:conic-gradient(#292724 0 9deg,transparent 9deg 112deg,#292724 112deg 128deg,transparent 128deg 232deg,#292724 232deg 248deg,transparent 248deg 352deg,#292724 352deg)}.reel-left{left:17.8%}.reel-right{right:15.9%}.tape-line{left:31%;top:51.5%;width:40%;height:2px;background:#24211f;opacity:0}.stage.playing .reel{opacity:.65;animation:spin 1.15s linear infinite}.stage.playing .reel-right{animation-direction:reverse;animation-duration:.93s}.stage.playing .tape-line{opacity:.65;animation:tremble .13s infinite}@keyframes spin{to{transform:rotate(360deg)}}@keyframes tremble{50%{transform:translateY(1px)}}
+.speaker-pulse{left:56%;top:39%;width:22%;aspect-ratio:1;border-radius:50%;border:2px solid #2a2724;opacity:0}.stage.speaking .speaker-pulse{opacity:.25;animation:speaker .18s 8}@keyframes speaker{50%{transform:scale(1.015)}}
+.drip{left:50%;top:24%;width:8px;height:13px;border-radius:55%;background:#2b2926;opacity:0}.phone-ring{left:43%;top:58%;width:22%;height:18%;border:2px solid;border-radius:50%;opacity:0}.steam{right:13%;top:55%;width:12%;height:17%;opacity:.55;transition:opacity 2s}.steam:before,.steam:after{content:'';position:absolute;bottom:0;width:2px;height:90%;background:#3b3834;transform:rotate(8deg)}.steam:after{left:50%;height:70%;transform:rotate(-10deg)}.stage.prediction-1 .drip{opacity:.7;animation:drop 1.25s forwards}.stage.prediction-2 .phone-ring{opacity:.45;animation:ring .13s 10}.stage.prediction-3 .steam{opacity:0}@keyframes drop{to{transform:translateY(130px);opacity:0}}@keyframes ring{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.machine-reel{top:29%;width:18%;aspect-ratio:1;border:3px solid;border-radius:50%;opacity:.35;background:conic-gradient(#292724 0 12deg,transparent 12deg 108deg,#292724 108deg 132deg,transparent 132deg 228deg,#292724 228deg 252deg,transparent 252deg 348deg,#292724 348deg);animation:spin 2s linear infinite}.machine-reel.left{left:39%}.machine-reel.right{left:62%}.indicator{left:66.3%;top:56%;width:2.2%;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 0 11px 4px #fff}.stage.unplugged .machine-reel{animation-play-state:paused}.stage.unplugged .indicator{background:#222;box-shadow:none}.whisper{left:42%;top:72%;padding:.45rem .65rem;background:#fffc;font-style:italic;color:#403b35;opacity:0;transition:opacity 1.2s}.stage.unplugging .whisper,.stage.unplugged .whisper{opacity:1}
+.exit-sign{left:64.4%;top:47%;width:6.5%;height:6%;border:1px solid;background:#fff8;color:#191715;text-align:center;font:700 clamp(7px,1vw,15px)/2.7 Typewriter,monospace}.stage.exit-buzz .exit-sign{animation:flicker .16s steps(2) 9}.stage.exit-dark .exit-sign{color:#333;background:#2b2926}@keyframes flicker{50%{filter:invert(1);opacity:.28}}
+@media(max-width:850px){.storybook{display:block}.copy{width:100%;min-height:auto;border:0;padding-bottom:1rem}.masthead{margin:2.5rem 0 1rem}.prose{min-height:12rem}.art{position:relative;width:100%;min-height:auto;padding-top:0}.stage{width:min(100%,760px)}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style></head>
+<body><main class="storybook"><section class="copy">
+<nav class="topbar"><a class="back" href="index.html">← Stories</a><button id="sound" class="sound" aria-pressed="true">Sound on</button></nav>
+<div class="masthead"><div class="kicker">A Lich Cricket story</div><h1>The Night<br>Janitor</h1><div class="page-count">Page <span id="current">1</span> / 6</div><h2 id="pageTitle" class="page-title"></h2><div id="prose" class="prose" aria-live="polite"></div><div id="hint" class="hint" aria-live="polite"></div></div>
+<nav class="controls" aria-label="Story pages"><button id="prev" class="nav-btn" aria-label="Previous page">←</button><div class="progress"><span id="bar"></span></div><button id="next" class="nav-btn" aria-label="Next page">→</button></nav></section>
+<section class="art" aria-label="Interactive illustration"><figure id="stage" class="stage"><img id="scene" class="scene" alt=""><div id="effects" aria-hidden="true"></div><button id="hotspot" class="hotspot"></button></figure></section></main>
+<script>
+(function(){
+var pages=[
+{title:'The Discovery',image:'assets/night-janitor/page-1.png',alt:'A night janitor searches a cluttered radio-station utility room and finds an old reel in a box.',action:'discover',label:'Search the cardboard box',hint:'Search the box.',text:[`One evening, while performing his nightly duties at an old radio station, the night janitor discovered a reel of magnetic tape amid the clutter of a seldom-used utility room. On its label was tomorrow's date.`]},
+{title:'The Recorder',image:'assets/night-janitor/page-2.png',alt:'A detailed vintage reel-to-reel tape recorder waits on a desk.',action:'play',label:'Press PLAY on the tape recorder',hint:'Press PLAY.',text:[`Curiosity got the better of him. He threaded the tape through an old recorder and pressed PLAY. A shrill, squealing hiss erupted from the speaker, followed by several seconds of silence.`]},
+{title:'The Voice',image:'assets/night-janitor/page-3.png',alt:'The janitor leans toward a tape recorder, startled by the familiar voice.',action:'voice',label:'Listen closer to the recorder',hint:'Listen closer.',text:[`Then came a voice. A strangely familiar voice. The janitor leaned closer to the speaker. It was his own.`,`"Hello there, Maurice. I knew you would play this tape. After all, it's already happened."`],delayed:1},
+{title:'The Predictions',image:'assets/night-janitor/page-4.png',alt:'A dripping fluorescent light, black telephone, and cooling coffee cup surround the janitor.',action:'predictions',label:'Let the next prediction occur',hint:'Touch the scene to let each prediction occur.',text:[`The voice proceeded to describe, in remarkable detail, the circumstances of his death, which was to occur in precisely six minutes. Water would drip from the overhead light. The telephone would ring, though no one would speak. His coffee would be cold. And one by one, these things came to pass.`]},
+{title:'The Machine',image:'assets/night-janitor/page-5.png',alt:'A damaged tape recorder spills loose tape while its cord remains plugged into the wall.',action:'unplug',label:'Pull the recorder plug from the wall',hint:'Pull the plug.',text:[`Terrified, Maurice tore the electrical cord from the wall. When that failed, he struck the machine repeatedly until the reels ceased to turn. The voice, however, continued.`]},
+{title:'The Escape',image:'assets/night-janitor/page-6.png',alt:'Maurice runs down a long distorted radio-station corridor toward an exit sign.',action:'escape',label:'Watch the distant exit sign',hint:'The exit is still lit.',text:[`It was whispering now, counting down the seconds. Maurice bolted for the door. Above him, the exit sign buzzed and went dark.`,`And somewhere in the sound of his own hurried breathing, he could hear the recording whispering, "Run, Maurice. Run."`],delayed:1}
+];
+var idx=0,soundOn=true,ctx=null,nodes=[],timers=[],step=0,E={stage:document.getElementById('stage'),scene:document.getElementById('scene'),fx:document.getElementById('effects'),hot:document.getElementById('hotspot'),title:document.getElementById('pageTitle'),prose:document.getElementById('prose'),hint:document.getElementById('hint'),current:document.getElementById('current'),bar:document.getElementById('bar'),prev:document.getElementById('prev'),next:document.getElementById('next'),sound:document.getElementById('sound')};
+function later(fn,ms){var id=setTimeout(fn,ms);timers.push(id)}function audio(){if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();return ctx}
+function tone(freq,duration,type,volume){if(!soundOn)return;var c=audio(),o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.value=freq;g.gain.setValueAtTime(volume||.05,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+duration);o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+duration);nodes.push(o)}
+function hiss(duration,volume){if(!soundOn)return;var c=audio(),b=c.createBuffer(1,c.sampleRate*duration,c.sampleRate),d=b.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(.65-i/d.length*.45);var s=c.createBufferSource(),g=c.createGain();s.buffer=b;g.gain.value=volume||.025;s.connect(g).connect(c.destination);s.start();nodes.push(s)}
+function cleanup(){timers.forEach(clearTimeout);timers=[];nodes.forEach(function(n){try{n.stop()}catch(e){}});nodes=[];E.stage.className='stage';E.fx.innerHTML='';E.hot.disabled=false;step=0}
+function fx(a){if(a==='discover')E.fx.innerHTML='<div class="fx found-reel"></div>';if(a==='play')E.fx.innerHTML='<div class="fx reel reel-left"></div><div class="fx reel reel-right"></div><div class="fx tape-line"></div>';if(a==='voice')E.fx.innerHTML='<div class="fx speaker-pulse"></div>';if(a==='predictions')E.fx.innerHTML='<div class="fx drip"></div><div class="fx phone-ring"></div><div class="fx steam"></div>';if(a==='unplug')E.fx.innerHTML='<div class="fx machine-reel left"></div><div class="fx machine-reel right"></div><div class="fx indicator"></div><div class="fx whisper">…the voice continued…</div>';if(a==='escape')E.fx.innerHTML='<div class="fx exit-sign">EXIT</div>'}
+function spot(a){var m={discover:'left:42%;top:51%;width:36%;height:40%',play:'left:42%;top:72%;width:17%;height:18%',voice:'left:54%;top:34%;width:27%;height:34%',predictions:'inset:0;width:100%;height:100%',unplug:'right:0;top:43%;width:23%;height:38%',escape:'left:60%;top:42%;width:15%;height:18%'};E.hot.style.cssText=m[a]}
+function render(){cleanup();var p=pages[idx];E.scene.classList.remove('visible');E.title.textContent=p.title;E.prose.innerHTML=p.text.map(function(t,i){var safe=t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');return '<p class="'+(i===p.delayed?'delayed':'')+'">'+safe+'</p>'}).join('');E.hint.textContent=p.hint;E.current.textContent=idx+1;E.bar.style.width=((idx+1)/6*100)+'%';E.prev.disabled=idx===0;E.next.disabled=idx===5;E.hot.setAttribute('aria-label',p.label);E.scene.src=p.image;E.scene.alt=p.alt;fx(p.action);spot(p.action);E.scene.onload=function(){E.scene.classList.add('visible')};if(E.scene.complete)E.scene.classList.add('visible')}
+function reveal(){var p=E.prose.querySelector('.delayed');if(p)p.classList.add('revealed')}
+function activate(){var a=pages[idx].action;if(a==='discover'){E.stage.classList.add('discovered');tone(110,.18);E.hint.textContent='A reel, labeled with tomorrow’s date.'}if(a==='play'&&!E.stage.classList.contains('playing')){E.stage.classList.add('playing');tone(68,.12,'square',.08);later(function(){hiss(1.2,.035)},160);E.hint.textContent='The tape is running.'}if(a==='voice'){E.stage.classList.add('speaking');tone(92,.7,'sawtooth',.025);later(reveal,520);E.hint.textContent='The voice knows him.'}if(a==='predictions'){step=Math.min(3,step+1);E.stage.classList.add('prediction-'+step);if(step===1){tone(540,.08);E.hint.textContent='Water drips from the overhead light.'}if(step===2){[0,220,440].forEach(function(t){later(function(){tone(740,.18,'square',.045)},t)});E.hint.textContent='The telephone rings. No one speaks.'}if(step===3){E.hint.textContent='The coffee is cold.';E.hot.disabled=true}}if(a==='unplug'&&!E.stage.classList.contains('unplugging')){E.stage.classList.add('unplugging');E.hot.disabled=true;E.stage.querySelectorAll('.machine-reel').forEach(function(reel){var anim=reel.getAnimations()[0];if(anim){[.72,.48,.26,.08,0].forEach(function(rate,i){later(function(){anim.playbackRate=rate;if(!rate)anim.pause()},i*240)})}});tone(55,.22,'square',.07);later(function(){E.stage.classList.add('unplugged');E.hint.textContent='The reels stop. The whispering does not.'},1000);later(function(){hiss(1.8,.016)},500)}if(a==='escape'&&!E.stage.classList.contains('exit-buzz')){E.stage.classList.add('exit-buzz');tone(118,1.2,'sawtooth',.025);later(function(){E.stage.classList.add('exit-dark');E.hint.textContent='';reveal()},1450)}}
+E.hot.onclick=activate;E.prev.onclick=function(){if(idx>0){idx--;render()}};E.next.onclick=function(){if(idx<5){idx++;render()}};E.sound.onclick=function(){soundOn=!soundOn;E.sound.setAttribute('aria-pressed',soundOn);E.sound.textContent=soundOn?'Sound on':'Sound off';if(!soundOn)nodes.forEach(function(n){try{n.stop()}catch(e){}})};document.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'&&!E.prev.disabled)E.prev.click();if(e.key==='ArrowRight'&&!E.next.disabled)E.next.click()});window.LichStorybook={pages:pages,render:render,cleanup:cleanup};render();
+})();
+</script></body></html>
